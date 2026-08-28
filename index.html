@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Najim Husain - Trading Calculator</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #17181c;
+      --muted: #777d87;
+      --border: #e5e7eb;
+      --dark: #17181c;
+      --soft: #f2f3f5;
+      --green: #087f5b;
+      --green-bg: #eaf8f2;
+      --red: #b42318;
+      --red-bg: #fff0ee;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+      width: min(650px, calc(100% - 24px));
+      margin: auto;
+      padding: 28px 0 35px;
+    }
+
+    /* HEADER */
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .name {
+      display: inline-block;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      margin-top: 13px;
+      font-size: 36px;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* CARD */
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 21px;
+      padding: 20px;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.06);
+    }
+
+    .title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 9px;
+    }
+
+    /* SELECT */
+
+    select,
+    input {
+      width: 100%;
+      height: 56px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #fff;
+      color: var(--text);
+      padding: 0 15px;
+      font-size: 17px;
+      outline: none;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: #9ca3af;
+      box-shadow: 0 0 0 4px rgba(0,0,0,0.04);
+    }
+
+    /* RULE */
+
+    .rule {
+      margin-top: 9px;
+      padding: 11px 13px;
+      background: var(--soft);
+      border-radius: 11px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .rule b {
+      color: var(--text);
+    }
+
+    /* INSTRUCTION */
+
+    .instruction {
+      margin-top: 16px;
+      padding: 13px 14px;
+      background: #fafafa;
+      border: 1px dashed #d5d8dd;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .instruction b {
+      color: var(--text);
+    }
+
+    /* FIELDS */
+
+    .fields {
+      margin-top: 19px;
+      display: grid;
+      gap: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .hint {
+      display: block;
+      margin-top: 5px;
+      color: #9aa0a8;
+      font-size: 10px;
+    }
+
+    .auto {
+      background: #f8fafc;
+      border-color: #cfd5dd;
+    }
+
+    .auto-label {
+      display: none;
+      color: #737b86;
+      font-size: 9px;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .auto-label.show {
+      display: block;
+    }
+
+    /* RESULT */
+
+    .result {
+      display: none;
+      margin-top: 19px;
+      padding: 19px;
+      background: var(--dark);
+      border-radius: 17px;
+      color: white;
+      text-align: center;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result-top {
+      font-size: 10px;
+      color: #aeb4bc;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    .result-number {
+      margin-top: 5px;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .result-text {
+      margin-top: 2px;
+      color: #c9ced5;
+      font-size: 12px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .detail {
+      background: rgba(255,255,255,.08);
+      border-radius: 10px;
+      padding: 11px;
+      text-align: left;
+    }
+
+    .detail span {
+      display: block;
+      color: #aeb4bc;
+      font-size: 9px;
+      margin-bottom: 4px;
+    }
+
+    .detail b {
+      font-size: 13px;
+    }
+
+    /* MESSAGE */
+
+    .message {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .message.show {
+      display: block;
+    }
+
+    .message.ok {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .message.error {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    /* BUTTON */
+
+    .clear-btn {
+      width: 100%;
+      height: 48px;
+      margin-top: 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: white;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      background: #f8f8f8;
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      margin-top: 15px;
+      color: #9aa0a8;
+      font-size: 10px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 600px) {
+      .container {
+        padding-top: 18px;
+      }
+
+      .card {
+        padding: 16px;
+        border-radius: 17px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+
+      .details {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .result-number {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+      <div class="name">
+        NAJIM HUSAIN
+      </div>
+
+      <h1>ट्रेडिंग कैलकुलेटर</h1>
+
+      <p class="subtitle">
+        Lot, SL और Dollar Loss का हिसाब
+      </p>
+
+    </div>
+
+
+    <!-- MAIN CARD -->
+
+    <div class="card">
+
+      <!-- PAIR -->
+
+      <div class="title">
+        Pair चुनें
+      </div>
+
+      <select id="asset">
+
+        <option value="gold">
+          Gold — XAUUSD
+        </option>
+
+        <option value="silver">
+          Silver — XAGUSD
+        </option>
+
+        <option value="btc">
+          Bitcoin — BTCUSD
+        </option>
+
+        <option value="eth">
+          Ethereum — ETHUSD
+        </option>
+
+      </select>
+
+
+      <div class="rule">
+        इस Pair का हिसाब:
+        <b id="ruleText">1 Lot × 10 Points = $1,000</b>
+      </div>
+
+
+      <!-- INSTRUCTION -->
+
+      <div class="instruction">
+        नीचे दी गई <b>3 चीजों में से कोई भी 2</b> भरें।
+        तीसरी चीज अपने आप निकल जाएगी।
+      </div>
+
+
+      <!-- INPUTS -->
+
+      <div class="fields">
+
+        <!-- LOT -->
+
+        <div class="field">
+
+          <label>
+            Lot कितना है?
+          </label>
+
+          <input
+            id="lot"
+            type="number"
+            min="0"
+            step="any"
+            inputmode="decimal"
+            placeholder="यहाँ Lot डालें"
+          >
+
+          <div
+            id="lotAuto"
+            class="auto-label"
+          >
+            यह ऊपर की जानकारी से अपने आप निकला है
+          </div>
+
+          <span class="hint">
+            जितने Lot की Trade लेनी है
+          </span>
+
+        </div>
+
+
+        <!-- SL -->
+
+        <div class="field">
+
+          <label id="distanceLabel">
+            SL कितने Points है?
+          </label>
+
+          <input
+            id="distance"
+            type="number"
+            min="0"
+            step="any"
+            inputmode="decimal"
+            placeholder="यहाँ SL डालें"
+          >
+
+          <div
+            id="distanceAuto"
+            class="auto-label"
+          >
+            यह ऊपर की जानकारी से अपने आप निकला है
+          </div>
+
+          <span
+            id="distanceHint"
+            class="hint"
+          >
+            Entry से SL कितनी दूर है
+          </span>
+
+        </div>
+
+
+        <!-- LOSS -->
+
+        <div class="field">
+
+          <label>
+            कितने Dollar का Loss?
+          </label>
+
+          <input
+            id="risk"
+            type="number"
+            min="0"
+            step="any"
+            inputmode="decimal"
+            placeholder="जैसे 500"
+          >
+
+          <div
+            id="riskAuto"
+            class="auto-label"
+          >
+            यह ऊपर की जानकारी से अपने आप निकला है
+          </div>
+
+          <span class="hint">
+            SL लगने पर कितना नुकसान रखना है
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- RESULT -->
+
+      <div
+        id="result"
+        class="result"
+      >
+
+        <div class="result-top">
+          आपका हिसाब
+        </div>
+
+        <div
+          id="resultNumber"
+          class="result-number"
+        >
+          —
+        </div>
+
+        <div
+          id="resultText"
+          class="result-text"
+        >
+          —
+        </div>
+
+
+        <div class="details">
+
+          <div class="detail">
+            <span>PAIR</span>
+            <b id="detailAsset">—</b>
+          </div>
+
+          <div class="detail">
+            <span>LOT</span>
+            <b id="detailLot">—</b>
+          </div>
+
+          <div class="detail">
+            <span>SL</span>
+            <b id="detailDistance">—</b>
+          </div>
+
+          <div class="detail">
+            <span>LOSS</span>
+            <b id="detailRisk">—</b>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- MESSAGE -->
+
+      <div
+        id="message"
+        class="message"
+      >
+      </div>
+
+
+      <!-- CLEAR -->
+
+      <button
+        id="clear"
+        class="clear-btn"
+        type="button"
+      >
+        सब साफ करें
+      </button>
+
+    </div>
+
+
+    <footer>
+      Najim Husain
+    </footer>
+
+  </div>
+
+
+
+<script>
+
+/*
+===========================================================
+NAJIM HUSAIN — TRADING CALCULATOR
+===========================================================
+
+तुम्हारे दिए हुए हिसाब:
+
+GOLD
+1 Lot + 10 Points = $1000
+इसलिए:
+1 Point = $100 per Lot
+
+
+SILVER
+1 Lot + 0.10 movement = $500
+इसलिए:
+1.00 movement = $5000 per Lot
+
+
+BTC
+1 Lot + 100 Points = $100
+इसलिए:
+1 Point = $1 per Lot
+
+
+ETH
+1 Lot + 20 Points = $20
+इसलिए:
+1 Point = $1 per Lot
+===========================================================
+*/
+
+
+const data = {
+
+  gold: {
+    name: "Gold (XAUUSD)",
+    value: 100,
+    rule: "1 Lot × 10 Points = $1,000",
+    distanceLabel: "SL कितने Points है?",
+    distanceHint: "Entry से SL कितने Points दूर है"
+  },
+
+  silver: {
+    name: "Silver (XAGUSD)",
+    value: 5000,
+    rule: "1 Lot × 0.10 = $500",
+    distanceLabel: "SL कितना Movement है?",
+    distanceHint: "Silver में जैसे 0.10 डालें"
+  },
+
+  btc: {
+    name: "Bitcoin (BTCUSD)",
+    value: 1,
+    rule: "1 Lot × 100 Points = $100",
+    distanceLabel: "SL कितने Points है?",
+    distanceHint: "Entry से SL कितने Points दूर है"
+  },
+
+  eth: {
+    name: "Ethereum (ETHUSD)",
+    value: 1,
+    rule: "1 Lot × 20 Points = $20",
+    distanceLabel: "SL कितने Points है?",
+    distanceHint: "Entry से SL कितने Points दूर है"
+  }
+
+};
+
+
+/* ELEMENTS */
+
+const asset =
+  document.getElementById("asset");
+
+const lot =
+  document.getElementById("lot");
+
+const distance =
+  document.getElementById("distance");
+
+const risk =
+  document.getElementById("risk");
+
+const ruleText =
+  document.getElementById("ruleText");
+
+const distanceLabel =
+  document.getElementById("distanceLabel");
+
+const distanceHint =
+  document.getElementById("distanceHint");
+
+const result =
+  document.getElementById("result");
+
+const resultNumber =
+  document.getElementById("resultNumber");
+
+const resultText =
+  document.getElementById("resultText");
+
+const message =
+  document.getElementById("message");
+
+
+/*
+इनका मतलब:
+true  = user ने खुद value डाली
+false = calculator ने value निकाली
+*/
+
+let manual = {
+  lot: false,
+  distance: false,
+  risk: false
+};
+
+
+/*
+कौन सा field calculator ने अभी निकाला है?
+*/
+
+let autoField = null;
+
+
+/* NUMBER */
+
+function getNumber(input) {
+
+  const n =
+    parseFloat(input.value);
+
+  if (
+    !Number.isFinite(n) ||
+    n <= 0
+  ) {
+    return null;
+  }
+
+  return n;
+}
+
+
+/* FORMAT */
+
+function formatNumber(n) {
+
+  return Number(n).toLocaleString(
+    "en-US",
+    {
+      maximumFractionDigits: 8
+    }
+  );
+
+}
+
+
+/* MONEY */
+
+function money(n) {
+
+  return "$" +
+    Number(n).toLocaleString(
+      "en-US",
+      {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }
+    );
+
+}
+
+
+/* MESSAGE */
+
+function showMessage(text) {
+
+  message.textContent = text;
+
+  message.className =
+    "message show ok";
+
+}
+
+
+function showError(text) {
+
+  message.textContent = text;
+
+  message.className =
+    "message show error";
+
+}
+
+
+function clearMessage() {
+
+  message.textContent = "";
+
+  message.className =
+    "message";
+
+}
+
+
+/* AUTO STYLE */
+
+function autoStyle(field, active) {
+
+  let input;
+
+  let label;
+
+
+  if (field === "lot") {
+
+    input = lot;
+    label = document.getElementById("lotAuto");
+
+  }
+
+  else if (field === "distance") {
+
+    input = distance;
+    label = document.getElementById("distanceAuto");
+
+  }
+
+  else {
+
+    input = risk;
+    label = document.getElementById("riskAuto");
+
+  }
+
+
+  input.classList.toggle(
+    "auto",
+    active
+  );
+
+
+  label.classList.toggle(
+    "show",
+    active
+  );
+
+}
+
+
+/* PAIR CHANGE */
+
+function changePair() {
+
+  const d =
+    data[asset.value];
+
+
+  ruleText.textContent =
+    d.rule;
+
+
+  distanceLabel.textContent =
+    d.distanceLabel;
+
+
+  distanceHint.textContent =
+    d.distanceHint;
+
+
+  /*
+  Pair बदलते ही पुराना हिसाब हटेगा।
+  */
+
+  clearAll();
+
+}
+
+
+/* CLEAR */
+
+function clearAll() {
+
+  lot.value = "";
+
+  distance.value = "";
+
+  risk.value = "";
+
+
+  manual.lot = false;
+
+  manual.distance = false;
+
+  manual.risk = false;
+
+
+  autoField = null;
+
+
+  autoStyle(
+    "lot",
+    false
+  );
+
+  autoStyle(
+    "distance",
+    false
+  );
+
+  autoStyle(
+    "risk",
+    false
+  );
+
+
+  result.classList.remove(
+    "show"
+  );
+
+
+  clearMessage();
+
+}
+
+
+/*
+AUTO FIELD में value डालना
+*/
+
+function setAuto(
+  field,
+  value
+) {
+
+  let input;
+
+
+  if (field === "lot") {
+
+    input = lot;
+
+  }
+
+  else if (field === "distance") {
+
+    input = distance;
+
+  }
+
+  else {
+
+    input = risk;
+
+  }
+
+
+  /*
+  बहुत लंबे decimal को avoid करते हैं।
+  */
+
+  input.value =
+    Number(
+      value.toFixed(8)
+    );
+
+
+  manual[field] = false;
+
+  autoStyle(
+    field,
+    true
+  );
+
+
+  autoField =
+    field;
+
+}
+
+
+/*
+RESULT
+*/
+
+function showResult(
+  number,
+  text,
+  values
+) {
+
+  result.classList.add(
+    "show"
+  );
+
+
+  resultNumber.textContent =
+    number;
+
+
+  resultText.textContent =
+    text;
+
+
+  document.getElementById(
+    "detailAsset"
+  ).textContent =
+    data[asset.value].name;
+
+
+  document.getElementById(
+    "detailLot"
+  ).textContent =
+    values.lot === null
+      ? "—"
+      : formatNumber(values.lot);
+
+
+  document.getElementById(
+    "detailDistance"
+  ).textContent =
+    values.distance === null
+      ? "—"
+      : formatNumber(values.distance);
+
+
+  document.getElementById(
+    "detailRisk"
+  ).textContent =
+    values.risk === null
+      ? "—"
+      : money(values.risk);
+
+}
+
+
+/*
+USER INPUT
+*/
+
+function inputChanged(field) {
+
+  let input;
+
+
+  if (field === "lot") {
+
+    input = lot;
+
+  }
+
+  else if (field === "distance") {
+
+    input = distance;
+
+  }
+
+  else {
+
+    input = risk;
+
+  }
+
+
+  /*
+  अगर calculator ने field auto-fill की थी
+  और user उसमें खुद typing करता है,
+  तो अब वह manual field बन जाएगी।
+  */
+
+  if (
+    autoField === field
+  ) {
+
+    manual[field] = true;
+
+    autoStyle(
+      field,
+      false
+    );
+
+    autoField = null;
+
+  }
+
+  else {
+
+    manual[field] =
+      input.value.trim() !== "";
+
+  }
+
+
+  calculate();
+
+}
+
+
+/*
+===========================================================
+MAIN CALCULATION
+===========================================================
+*/
+
+function calculate() {
+
+  clearMessage();
+
+
+  const d =
+    data[asset.value];
+
+
+  /*
+  सिर्फ manual fields को input माना जाएगा।
+  */
+
+  const L =
+    manual.lot
+      ? getNumber(lot)
+      : null;
+
+
+  const D =
+    manual.distance
+      ? getNumber(distance)
+      : null;
+
+
+  const R =
+    manual.risk
+      ? getNumber(risk)
+      : null;
+
+
+  const count =
+    [L, D, R]
+      .filter(
+        x => x !== null
+      )
+      .length;
+
+
+  /*
+  2 से कम values हैं तो अभी calculation नहीं।
+  */
+
+  if (count < 2) {
+
+    result.classList.remove(
+      "show"
+    );
+
+    return;
+  }
+
+
+  /*
+  ========================================================
+  LOT + SL
+  => DOLLAR LOSS
+  ========================================================
+  */
+
+  if (
+    L !== null &&
+    D !== null &&
+    R === null
+  ) {
+
+    const calculatedRisk =
+      L *
+      D *
+      d.value;
+
+
+    setAuto(
+      "risk",
+      calculatedRisk
+    );
+
+
+    showResult(
+
+      money(calculatedRisk),
+
+      "इतने Dollar का नुकसान होगा",
+
+      {
+        lot: L,
+        distance: D,
+        risk: calculatedRisk
+      }
+
+    );
+
+
+    showMessage(
+      "Dollar Loss अपने आप निकल गया।"
+    );
+
+
+    return;
+  }
+
+
+  /*
+  ========================================================
+  LOT + DOLLAR LOSS
+  => SL
+  ========================================================
+  */
+
+  if (
+    L !== null &&
+    R !== null &&
+    D === null
+  ) {
+
+    const calculatedDistance =
+      R /
+      (
+        L *
+        d.value
+      );
+
+
+    setAuto(
+      "distance",
+      calculatedDistance
+    );
+
+
+    showResult(
+
+      formatNumber(
+        calculatedDistance
+      ),
+
+      "इतनी SL Distance रखनी होगी",
+
+      {
+        lot: L,
+        distance: calculatedDistance,
+        risk: R
+      }
+
+    );
+
+
+    showMessage(
+      "SL Distance अपने आप निकल गई।"
+    );
+
+
+    return;
+  }
+
+
+  /*
+  ========================================================
+  SL + DOLLAR LOSS
+  => LOT
+  ========================================================
+  */
+
+  if (
+    D !== null &&
+    R !== null &&
+    L === null
+  ) {
+
+    const calculatedLot =
+      R /
+      (
+        D *
+        d.value
+      );
+
+
+    setAuto(
+      "lot",
+      calculatedLot
+    );
+
+
+    showResult(
+
+      formatNumber(
+        calculatedLot
+      ),
+
+      "इतना Lot लेना होगा",
+
+      {
+        lot: calculatedLot,
+        distance: D,
+        risk: R
+      }
+
+    );
+
+
+    showMessage(
+      "Lot Size अपने आप निकल गया।"
+    );
+
+
+    return;
+  }
+
+
+  /*
+  ========================================================
+  तीनों fields manually भर दीं
+  => सिर्फ हिसाब check करेंगे
+  ========================================================
+  */
+
+  if (
+    L !== null &&
+    D !== null &&
+    R !== null
+  ) {
+
+    const calculatedRisk =
+      L *
+      D *
+      d.value;
+
+
+    showResult(
+
+      money(calculatedRisk),
+
+      "Calculation के हिसाब से Dollar Loss",
+
+      {
+        lot: L,
+        distance: D,
+        risk: R
+      }
+
+    );
+
+
+    /*
+    थोड़ा tolerance रखा है ताकि
+    decimal rounding की वजह से warning न आये।
+    */
+
+    const difference =
+      Math.abs(
+        calculatedRisk - R
+      );
+
+
+    const tolerance =
+      Math.max(
+        0.01,
+        Math.abs(R) * 0.005
+      );
+
+
+    if (
+      difference <= tolerance
+    ) {
+
+      showMessage(
+        "✓ सब सही है। Calculation match कर रहा है।"
+      );
+
+    }
+
+    else {
+
+      showError(
+        "ध्यान दें: इस हिसाब से Loss " +
+        money(calculatedRisk) +
+        " बन रहा है।"
+      );
+
+    }
+
+  }
+
+}
+
+
+/* EVENTS */
+
+
+asset.addEventListener(
+  "change",
+  changePair
+);
+
+
+lot.addEventListener(
+  "input",
+  () => inputChanged("lot")
+);
+
+
+distance.addEventListener(
+  "input",
+  () => inputChanged("distance")
+);
+
+
+risk.addEventListener(
+  "input",
+  () => inputChanged("risk")
+);
+
+
+document
+  .getElementById("clear")
+  .addEventListener(
+    "click",
+    clearAll
+  );
+
+
+/* START */
+
+changePair();
+
+</script>
+
+</body>
+</html>
